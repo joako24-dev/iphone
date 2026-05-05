@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Iph San Justo — iPhones nuevos y reacondicionados</title>
+  <meta name="description" content="Comprá iPhones nuevos y reacondicionados con garantía oficial. Hasta 18 cuotas sin interés, envío gratis y trade-in." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       1. DESIGN TOKENS
+       ============================================================ */
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f5f5f7;
+      --bg-dark: #1d1d1f;
+      --ink: #1d1d1f;
+      --ink-soft: #424245;
+      --ink-mute: #6e6e73;
+      --line: rgba(0, 0, 0, 0.08);
+      --line-strong: rgba(0, 0, 0, 0.16);
+
+      --red: #e11d2a;
+      --red-dark: #b30e1a;
+      --red-soft: #fff1f2;
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --radius-xl: 40px;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06), 0 16px 40px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.08), 0 32px 80px rgba(0, 0, 0, 0.10);
+      --shadow-red: 0 12px 32px rgba(225, 29, 42, 0.18), 0 4px 12px rgba(225, 29, 42, 0.12);
+
+      --font-display: 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      --font-mono: 'Geist Mono', 'SF Mono', monospace;
+
+      --container: 1240px;
+      --gutter: clamp(20px, 4vw, 48px);
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ============================================================
+       2. RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font-display);
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    button { font: inherit; cursor: pointer; border: 0; background: 0; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* Scroll progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--red);
+      z-index: 200;
+      transition: width 0.05s linear;
+    }
+
+    /* ============================================================
+       3. TOP BAR
+       ============================================================ */
+    .topbar {
+      background: var(--bg-dark);
+      color: #fff;
+      font-size: 13px;
+      letter-spacing: 0.01em;
+    }
+    .topbar__inner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 32px;
+      padding: 10px var(--gutter);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .topbar__item { display: inline-flex; align-items: center; gap: 8px; }
+    .topbar__dot { width: 4px; height: 4px; border-radius: 50%; background: var(--red); }
+    @media (max-width: 700px) {
+      .topbar__inner { gap: 16px; font-size: 12px; }
+      .topbar__item:nth-child(3) { display: none; }
+    }
+
+    /* ============================================================
+       4. NAVIGATION
+       ============================================================ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+    }
+    .nav.is-scrolled {
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom-color: var(--line);
+    }
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      gap: 24px;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: -0.03em;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 1px;
+    }
+    .logo__dot {
+      width: 6px; height: 6px;
+      background: var(--red);
+      border-radius: 50%;
+      display: inline-block;
+      margin-left: 1px;
+      transform: translateY(-2px);
+    }
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav__links a {
+      color: var(--ink-soft);
+      transition: color 0.2s ease;
+      position: relative;
+    }
+    .nav__links a:hover { color: var(--ink); }
+    .nav__links a::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -6px;
+      height: 2px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s var(--ease);
+    }
+    .nav__links a:hover::after { transform: scaleX(1); }
+
+    .nav__actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-btn {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      transition: background 0.2s ease, transform 0.2s ease;
+      position: relative;
+    }
+    .icon-btn:hover { background: var(--bg-soft); }
+    .icon-btn:active { transform: scale(0.94); }
+    .icon-btn svg { width: 18px; height: 18px; }
+
+    .cart-badge {
+      position: absolute;
+      top: 4px; right: 4px;
+      min-width: 16px; height: 16px;
+      padding: 0 4px;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+      transform: scale(0);
+      transition: transform 0.3s var(--ease);
+    }
+    .cart-badge.is-active { transform: scale(1); }
+    .cart-badge.bump { animation: bump 0.4s var(--ease); }
+    @keyframes bump {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.4); }
+    }
+
+    .nav__menu-btn { display: none; }
+    @media (max-width: 960px) {
+      .nav__links { display: none; }
+      .nav__menu-btn { display: inline-flex; }
+    }
+
+    /* Mobile drawer */
+    .drawer {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(24px);
+      z-index: 99;
+      padding: 80px var(--gutter) var(--gutter);
+      transform: translateY(-100%);
+      transition: transform 0.5s var(--ease);
+      pointer-events: none;
+    }
+    .drawer.is-open { transform: translateY(0); pointer-events: all; }
+    .drawer ul { display: grid; gap: 4px; }
+    .drawer a {
+      display: block;
+      padding: 18px 0;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* ============================================================
+       5. HERO
+       ============================================================ */
+    .hero {
+      position: relative;
+      padding: clamp(40px, 8vw, 96px) 0 0;
+      overflow: hidden;
+    }
+    .hero__inner {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+      align-items: center;
+      min-height: 78vh;
+    }
+    .hero__copy {
+      position: relative;
+      z-index: 2;
+    }
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--red);
+      background: var(--red-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      font-family: var(--font-mono);
+      letter-spacing: 0.02em;
+    }
+    .hero__eyebrow .pulse {
+      width: 6px; height: 6px;
+      background: var(--red);
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(225, 29, 42, 0.6);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(225, 29, 42, 0.5); }
+      70% { box-shadow: 0 0 0 8px rgba(225, 29, 42, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(225, 29, 42, 0); }
+    }
+
+    .hero__title {
+      font-size: clamp(48px, 8vw, 104px);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.045em;
+      margin-bottom: 24px;
+    }
+    .hero__title .accent {
+      color: var(--red);
+      display: inline-block;
+    }
+    .hero__title .word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: rise 1s var(--ease) forwards;
+    }
+    .hero__title .word:nth-child(1) { animation-delay: 0.1s; }
+    .hero__title .word:nth-child(2) { animation-delay: 0.2s; }
+    .hero__title .word:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero__sub {
+      font-size: clamp(17px, 1.5vw, 21px);
+      color: var(--ink-mute);
+      max-width: 480px;
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: rise 1s var(--ease) 0.5s forwards;
+    }
+    .hero__cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: rise 1s var(--ease) 0.65s forwards;
+    }
+    .hero__meta {
+      margin-top: 56px;
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: rise 1s var(--ease) 0.85s forwards;
+    }
+    .hero__meta-item {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink-mute);
+    }
+    .hero__meta-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    /* Hero phone visual */
+    .hero__visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 560px;
+    }
+    .hero__phone {
+      width: clamp(260px, 30vw, 420px);
+      filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.18)) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.10));
+      will-change: transform;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-12px) rotate(-4deg); }
+    }
+    .hero__glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(60% 50% at 50% 50%, rgba(225, 29, 42, 0.08) 0%, transparent 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .hero__circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      pointer-events: none;
+    }
+    .hero__circle--1 { width: 380px; height: 380px; top: 50%; left: 50%; transform: translate(-50%, -50%); animation: spin 60s linear infinite; }
+    .hero__circle--2 { width: 540px; height: 540px; top: 50%; left: 50%; transform: translate(-50%, -50%); border-style: dashed; opacity: 0.5; }
+    @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+    @media (max-width: 900px) {
+      .hero__inner { grid-template-columns: 1fr; gap: 40px; min-height: 0; }
+      .hero__visual { min-height: 380px; order: -1; }
+      .hero__circle--2 { display: none; }
+    }
+
+    /* ============================================================
+       6. BUTTONS
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      transition: transform 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease), color 0.25s var(--ease);
+      white-space: nowrap;
+    }
+    .btn--primary {
+      background: var(--red);
+      color: #fff;
+      box-shadow: var(--shadow-red);
+    }
+    .btn--primary:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(225, 29, 42, 0.28), 0 6px 16px rgba(225, 29, 42, 0.18);
+    }
+    .btn--ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+    }
+    .btn--ghost:hover {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .btn--dark {
+      background: var(--ink);
+      color: #fff;
+    }
+    .btn--dark:hover { background: #000; transform: translateY(-2px); }
+    .btn--text {
+      padding: 8px 0;
+      color: var(--red);
+      font-weight: 500;
+    }
+    .btn--text:hover .btn__arrow { transform: translateX(6px); }
+    .btn__arrow { transition: transform 0.3s var(--ease); }
+
+    /* ============================================================
+       7. SECTION COMMONS
+       ============================================================ */
+    section { padding: clamp(64px, 10vw, 120px) 0; }
+    .section__head {
+      max-width: 720px;
+      margin-bottom: 48px;
+    }
+    .section__eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+    .section__title {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      margin-bottom: 16px;
+    }
+    .section__sub {
+      font-size: clamp(17px, 1.4vw, 20px);
+      color: var(--ink-mute);
+      line-height: 1.5;
+    }
+    .section__head--center {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal.delay-1 { transition-delay: 0.1s; }
+    .reveal.delay-2 { transition-delay: 0.2s; }
+    .reveal.delay-3 { transition-delay: 0.3s; }
+
+    /* ============================================================
+       8. PRODUCTS — DESTACADOS
+       ============================================================ */
+    .products {
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+    }
+    .products__head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+    .products__head h2 { max-width: 560px; }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 28px 24px 24px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      min-height: 460px;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+    .product-card__tag {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+    }
+    .product-card__tag--new { background: var(--red-soft); color: var(--red); }
+    .product-card__tag--hot { background: #fff8e6; color: #b07404; }
+    .product-card__tag--refurb { background: #e8f5e8; color: #1d6f3a; }
+
+    .product-card__visual {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0;
+      position: relative;
+    }
+    .product-card__visual svg {
+      width: 60%;
+      max-width: 180px;
+      transition: transform 0.6s var(--ease);
+    }
+    .product-card:hover .product-card__visual svg {
+      transform: scale(1.08) rotate(2deg);
+    }
+    .product-card__glow {
+      position: absolute;
+      inset: 30%;
+      background: radial-gradient(circle, rgba(225, 29, 42, 0.10) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s var(--ease);
+      pointer-events: none;
+    }
+    .product-card:hover .product-card__glow { opacity: 1; }
+
+    .product-card__name {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .product-card__caption {
+      font-size: 13px;
+      color: var(--ink-mute);
+      margin-bottom: 16px;
+    }
+    .product-card__meta {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .product-card__chip {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--bg-soft);
+      color: var(--ink-soft);
+    }
+    .product-card__price-row {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .product-card__price-old {
+      font-size: 13px;
+      color: var(--ink-mute);
+      text-decoration: line-through;
+      font-family: var(--font-mono);
+    }
+    .product-card__price {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .product-card__price--accent { color: var(--red); }
+    .product-card__cuotas {
+      font-size: 12px;
+      color: var(--ink-mute);
+      font-family: var(--font-mono);
+      margin-top: 2px;
+    }
+    .product-card__add {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s var(--ease), background 0.25s var(--ease);
+      flex-shrink: 0;
+    }
+    .product-card__add:hover { background: var(--red); transform: rotate(90deg) scale(1.05); }
+
+    /* ============================================================
+       9. REACONDICIONADOS — split editorial
+       ============================================================ */
+    .refurb {
+      background: var(--ink);
+      color: #fff;
+      border-radius: var(--radius-xl);
+      padding: clamp(40px, 6vw, 80px);
+      margin: 0 var(--gutter);
+      max-width: var(--container);
+      margin-inline: auto;
+      position: relative;
+      overflow: hidden;
+    }
+    .refurb__bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(80% 60% at 80% 20%, rgba(225, 29, 42, 0.30) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .refurb__inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .refurb__title {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+      margin-bottom: 20px;
+    }
+    .refurb__title .accent { color: var(--red); }
+    .refurb__sub {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: clamp(16px, 1.3vw, 18px);
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+    .refurb__stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+    .refurb__stat strong {
+      display: block;
+      font-size: 36px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .refurb__stat strong .accent { color: var(--red); }
+    .refurb__stat span {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.6);
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .refurb__visual {
+      position: relative;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .refurb__phone {
+      width: 70%;
+      filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.5));
+    }
+    .refurb__check {
+      position: absolute;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 32px rgba(225, 29, 42, 0.4);
+    }
+    .refurb__check--1 { top: 10%; right: 10%; animation: float 4s ease-in-out infinite; }
+    .refurb__check--2 { bottom: 12%; left: 5%; animation: float 4s ease-in-out 1.3s infinite; }
+    .refurb__check--3 { top: 50%; right: 0; animation: float 4s ease-in-out 0.6s infinite; }
+
+    @media (max-width: 900px) {
+      .refurb__inner { grid-template-columns: 1fr; }
+      .refurb__visual { min-height: 320px; }
+    }
+    @media (max-width: 500px) {
+      .refurb__stats { grid-template-columns: 1fr; gap: 16px; }
+    }
+
+    /* ============================================================
+       10. NEW ARRIVALS — horizontal scroll carousel
+       ============================================================ */
+    .arrivals__head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; }
+    .arrivals__nav { display: flex; gap: 8px; }
+    .nav-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s var(--ease);
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .arrivals__track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding: var(--gutter);
+      padding-bottom: 16px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .arrivals__track::-webkit-scrollbar { display: none; }
+    .arrivals__card {
+      flex: 0 0 auto;
+      width: clamp(260px, 30vw, 320px);
+      scroll-snap-align: start;
+    }
+
+    /* ============================================================
+       11. WHY ICORE — features
+       ============================================================ */
+    .features {
+      background: var(--bg-soft);
+    }
+    .features__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .feature {
+      background: var(--bg);
+      padding: 36px 28px;
+      transition: background 0.4s var(--ease);
+      position: relative;
+    }
+    .feature:hover { background: #fafafc; }
+    .feature__icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--red-soft);
+      color: var(--red);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      transition: transform 0.4s var(--ease);
+    }
+    .feature:hover .feature__icon { transform: rotate(-8deg) scale(1.05); }
+    .feature__title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+    .feature__desc {
+      font-size: 14px;
+      color: var(--ink-mute);
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       12. FINANCIACIÓN — calculator
+       ============================================================ */
+    .finance__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .finance__big {
+      font-size: clamp(80px, 14vw, 200px);
+      font-weight: 700;
+      letter-spacing: -0.06em;
+      line-height: 0.85;
+      color: var(--ink);
+    }
+    .finance__big .accent { color: var(--red); }
+    .finance__big .small {
+      display: block;
+      font-size: 0.18em;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--ink-mute);
+      margin-top: 12px;
+      font-family: var(--font-mono);
+    }
+
+    .calculator {
+      background: var(--bg-soft);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      border: 1px solid var(--line);
+    }
+    .calculator__label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      margin-bottom: 8px;
+    }
+    .calculator__amount {
+      font-size: 36px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin-bottom: 4px;
+    }
+    .calculator__amount-mono { font-family: var(--font-mono); font-size: 12px; color: var(--ink-mute); margin-bottom: 24px; }
+    input[type="range"] {
+      width: 100%;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      background: var(--line-strong);
+      border-radius: 2px;
+      outline: none;
+      margin: 12px 0 24px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 3px solid #fff;
+      box-shadow: 0 2px 8px rgba(225, 29, 42, 0.4);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 3px solid #fff;
+      box-shadow: 0 2px 8px rgba(225, 29, 42, 0.4);
+      cursor: pointer;
+    }
+
+    .calc-cuotas-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .calc-cuotas-row button {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      font-family: var(--font-mono);
+    }
+    .calc-cuotas-row button.is-active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .calc-cuotas-row button:hover:not(.is-active) { border-color: var(--ink); }
+
+    .calc-result {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--line);
+    }
+    .calc-result__label {
+      font-size: 13px;
+      color: var(--ink-mute);
+      margin-bottom: 4px;
+    }
+    .calc-result__value {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--red);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 800px) {
+      .finance__inner { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    /* ============================================================
+       13. TRADE-IN
+       ============================================================ */
+    .tradein {
+      text-align: center;
+      padding: clamp(80px, 12vw, 140px) 0;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+    }
+    .tradein__title {
+      font-size: clamp(40px, 6vw, 80px);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      max-width: 16ch;
+      margin: 0 auto 24px;
+    }
+    .tradein__title .accent { color: var(--red); }
+    .tradein__sub {
+      color: var(--ink-mute);
+      font-size: clamp(17px, 1.4vw, 20px);
+      max-width: 560px;
+      margin: 0 auto 32px;
+    }
+    .tradein__steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      max-width: 880px;
+      margin: 56px auto 0;
+      text-align: left;
+    }
+    .step {
+      background: #fff;
+      padding: 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      position: relative;
+    }
+    .step__num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+    .step__title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+    .step__desc {
+      font-size: 14px;
+      color: var(--ink-mute);
+    }
+
+    /* ============================================================
+       14. FOOTER
+       ============================================================ */
+    .footer {
+      background: var(--ink);
+      color: rgba(255, 255, 255, 0.7);
+      padding: 80px 0 32px;
+      font-size: 14px;
+    }
+    .footer__top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 64px;
+    }
+    .footer__brand .logo { color: #fff; font-size: 28px; }
+    .footer__tag { margin: 16px 0 24px; max-width: 320px; }
+    .footer__col h4 {
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 16px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+    }
+    .footer__col ul { display: grid; gap: 10px; }
+    .footer__col a { transition: color 0.2s ease; }
+    .footer__col a:hover { color: #fff; }
+    .footer__bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 12px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer__pay {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .footer__pay span {
+      padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+    }
+    @media (max-width: 900px) {
+      .footer__top { grid-template-columns: 1fr 1fr; }
+      .footer__brand { grid-column: 1 / -1; }
+    }
+
+    /* ============================================================
+       15. WHATSAPP FAB
+       ============================================================ */
+    .fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 56px; height: 56px;
+      background: #25d366;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 32px rgba(37, 211, 102, 0.4);
+      z-index: 80;
+      transition: transform 0.3s var(--ease);
+    }
+    .fab:hover { transform: scale(1.08); }
+    .fab::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(37, 211, 102, 0.5);
+      animation: fab-ping 2s ease-out infinite;
+    }
+    @keyframes fab-ping {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    /* ============================================================
+       16. MISC
+       ============================================================ */
+    .marquee {
+      overflow: hidden;
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .marquee__track {
+      display: flex;
+      gap: 64px;
+      animation: marquee 30s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee__item {
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .marquee__item .accent { color: var(--red); }
+    .marquee__item .outline {
+      -webkit-text-stroke: 1px var(--ink);
+      color: transparent;
+    }
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001s !important;
+        transition-duration: 0.001s !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ============================================================
+       TOP BAR
+       ============================================================ -->
+  <div class="topbar">
+    <div class="topbar__inner">
+      <span class="topbar__item">Envios a todo el pais</span>
+      <span class="topbar__item">Ubicados en san justo</span>
+      <span class="topbar__item">Plan canje</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       NAV
+       ============================================================ -->
+  <nav class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#" class="logo" aria-label="iCore">
+        IPHONE SAN JUSTO<span class="logo__dot"></span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#productos">iPhones</a></li>
+        <li><a href="#reacondicionados">Reacondicionados</a></li>
+        <li><a href="#nuevos">Comparar</a></li>
+        <li><a href="#tradein">Trade-in</a></li>
+        <li><a href="#financiacion">Financiación</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="icon-btn" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="Cuenta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </button>
+        <button class="icon-btn" id="cartBtn" aria-label="Carrito">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="icon-btn nav__menu-btn" id="menuBtn" aria-label="Menú">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile drawer -->
+  <div class="drawer" id="drawer">
+    <ul>
+      <li><a href="#productos">iPhones</a></li>
+      <li><a href="#reacondicionados">Reacondicionados</a></li>
+      <li><a href="#nuevos">Comparar</a></li>
+      <li><a href="#tradein">Trade-in</a></li>
+      <li><a href="#financiacion">Financiación</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <header class="hero">
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <span class="hero__eyebrow"><span class="pulse"></span>Nuevo · iPhone 17 Pro disponible</span>
+        <h1 class="hero__title">
+          <span class="word">Titanio.</span><br />
+          <span class="word"><span class="accent">Cámara</span> épica.</span><br />
+          <span class="word">Tu nuevo iPhone.</span>
+        </h1>
+        <p class="hero__sub">
+          
+        </p>
+        <div class="hero__cta">
+          <a href="#productos" class="btn btn--primary">
+            Comprar iPhone
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#reacondicionados" class="btn btn--ghost">Ver reacondicionados</a>
+        </div>
+        <div class="hero__meta">
+          <div class="hero__meta-item">
+            <strong>+12.000</strong>
+            iPhones vendidos
+          </div>
+          <div class="hero__meta-item">
+            <strong>4.9 / 5</strong>
+            Valoración Google
+          </div>
+          <div class="hero__meta-item">
+            <strong>24 hs</strong>
+            Envío en CABA
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__circle hero__circle--2"></div>
+        <div class="hero__circle hero__circle--1"></div>
+        <div class="hero__glow"></div>
+        <svg class="hero__phone" id="heroPhone" viewBox="0 0 280 560" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="phoneBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3a3a3c"/>
+              <stop offset="50%" stop-color="#1d1d1f"/>
+              <stop offset="100%" stop-color="#000"/>
+            </linearGradient>
+            <linearGradient id="screenGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1a1a2e"/>
+              <stop offset="50%" stop-color="#16213e"/>
+              <stop offset="100%" stop-color="#0f0f1e"/>
+            </linearGradient>
+            <radialGradient id="lensGrad" cx="0.3" cy="0.3">
+              <stop offset="0%" stop-color="#4a4a4c"/>
+              <stop offset="60%" stop-color="#1a1a1c"/>
+              <stop offset="100%" stop-color="#000"/>
+            </radialGradient>
+          </defs>
+          <!-- Phone body -->
+          <rect x="10" y="10" width="260" height="540" rx="48" fill="url(#phoneBody)"/>
+          <!-- Inner border -->
+          <rect x="14" y="14" width="252" height="532" rx="44" fill="none" stroke="#48484a" stroke-width="0.5"/>
+          <!-- Screen -->
+          <rect x="22" y="22" width="236" height="516" rx="38" fill="url(#screenGrad)"/>
+          <!-- Dynamic island -->
+          <rect x="118" y="34" width="44" height="14" rx="7" fill="#000"/>
+          <!-- Screen content - subtle wallpaper hint -->
+          <circle cx="140" cy="280" r="180" fill="none" stroke="rgba(225,29,42,0.15)" stroke-width="1"/>
+          <circle cx="140" cy="280" r="120" fill="none" stroke="rgba(225,29,42,0.1)" stroke-width="1"/>
+          <text x="140" y="290" text-anchor="middle" fill="#fff" font-family="Geist, sans-serif" font-weight="600" font-size="36" letter-spacing="-1">9:41</text>
+          <text x="140" y="320" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-family="Geist Mono, monospace" font-size="11">martes 5 de mayo</text>
+          <!-- Camera bump on back is hidden, but add lens detail at top right of front -->
+          <!-- Side buttons -->
+          <rect x="8" y="120" width="2" height="34" rx="1" fill="#48484a"/>
+          <rect x="8" y="170" width="2" height="50" rx="1" fill="#48484a"/>
+          <rect x="270" y="140" width="2" height="80" rx="1" fill="#48484a"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MARQUEE
+       ============================================================ -->
+  <div class="marquee">
+    <div class="marquee__track">
+      <span class="marquee__item">iPhone 17 Pro <span class="accent">·</span></span>
+      <span class="marquee__item outline">Reacondicionados</span>
+      <span class="marquee__item">12 cuotas <span class="accent">·</span></span>
+      <span class="marquee__item">Trade-in <span class="accent">·</span></span>
+      <span class="marquee__item outline">Garantía oficial</span>
+      <span class="marquee__item">Envío gratis <span class="accent">·</span></span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee__item">iPhone 17 Pro <span class="accent">·</span></span>
+      <span class="marquee__item outline">Reacondicionados</span>
+      <span class="marquee__item">12 cuotas <span class="accent">·</span></span>
+      <span class="marquee__item">Trade-in <span class="accent">·</span></span>
+      <span class="marquee__item outline">Garantía oficial</span>
+      <span class="marquee__item">Envío gratis <span class="accent">·</span></span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       FEATURED PRODUCTS
+       ============================================================ -->
+  <section class="products" id="productos">
+    <div class="container">
+      <div class="products__head">
+        <div class="reveal">
+          <p class="section__eyebrow">Destacados</p>
+          <h2 class="section__title">Los iPhones del momento.</h2>
+          <p class="section__sub">Línea actual con stock real, envío inmediato y la mejor financiación del mercado.</p>
+        </div>
+        <a href="#" class="btn btn--text reveal delay-1">Ver todos los modelos <span class="btn__arrow">→</span></a>
+      </div>
+
+      <div class="product-grid">
+        <!-- Card 1 -->
+        <article class="product-card reveal">
+          <span class="product-card__tag product-card__tag--new">Nuevo</span>
+          <div class="product-card__visual">
+            <div class="product-card__glow"></div>
+            <svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+              <rect x="5" y="5" width="90" height="190" rx="18" fill="#1d1d1f" stroke="#3a3a3c" stroke-width="0.5"/>
+              <rect x="9" y="9" width="82" height="182" rx="14" fill="#0a0a14"/>
+              <rect x="42" y="13" width="16" height="5" rx="2.5" fill="#000"/>
+            </svg>
+          </div>
+          <h3 class="product-card__name">iPhone 17 Pro</h3>
+          <p class="product-card__caption">Titanio Negro · 256 GB</p>
+          <div class="product-card__meta">
+            <span class="product-card__chip">A19 Pro</span>
+            <span class="product-card__chip">6.3"</span>
+            <span class="product-card__chip">USB-C</span>
+          </div>
+          <div class="product-card__price-row">
+            <div>
+              <div class="product-card__price">$2.349.000</div>
+              <div class="product-card__cuotas">12x $195.750 sin interés</div>
+            </div>
+            <button class="product-card__add" aria-label="Agregar al carrito" data-add>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="product-card reveal delay-1">
+          <span class="product-card__tag product-card__tag--hot">Más vendido</span>
+          <div class="product-card__visual">
+            <div class="product-card__glow"></div>
+            <svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+              <rect x="5" y="5" width="90" height="190" rx="18" fill="#e3d4c2" stroke="#c9b89e" stroke-width="0.5"/>
+              <rect x="9" y="9" width="82" height="182" rx="14" fill="#fff"/>
+              <rect x="42" y="13" width="16" height="5" rx="2.5" fill="#1d1d1f"/>
+            </svg>
+          </div>
+          <h3 class="product-card__name">iPhone 16 Pro Max</h3>
+          <p class="product-card__caption">Titanio Desert · 512 GB</p>
+          <div class="product-card__meta">
+            <span class="product-card__chip">A18 Pro</span>
+            <span class="product-card__chip">6.9"</span>
+            <span class="product-card__chip">5x Tele</span>
+          </div>
+          <div class="product-card__price-row">
+            <div>
+              <div class="product-card__price">$1.999.000</div>
+              <div class="product-card__cuotas">18x $111.055 sin interés</div>
+            </div>
+            <button class="product-card__add" aria-label="Agregar al carrito" data-add>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="product-card reveal delay-2">
+          <span class="product-card__tag product-card__tag--new">Nuevo</span>
+          <div class="product-card__visual">
+            <div class="product-card__glow"></div>
+            <svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+              <rect x="5" y="5" width="90" height="190" rx="18" fill="#a8c5e8" stroke="#7fa9d4" stroke-width="0.5"/>
+              <rect x="9" y="9" width="82" height="182" rx="14" fill="#1a2540"/>
+              <rect x="42" y="13" width="16" height="5" rx="2.5" fill="#000"/>
+            </svg>
+          </div>
+          <h3 class="product-card__name">iPhone 16</h3>
+          <p class="product-card__caption">Azul Ultramar · 128 GB</p>
+          <div class="product-card__meta">
+            <span class="product-card__chip">A18</span>
+            <span class="product-card__chip">6.1"</span>
+            <span class="product-card__chip">Cámara 48MP</span>
+          </div>
+          <div class="product-card__price-row">
+            <div>
+              <div class="product-card__price">$1.299.000</div>
+              <div class="product-card__cuotas">12x $108.250 sin interés</div>
+            </div>
+            <button class="product-card__add" aria-label="Agregar al carrito" data-add>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="product-card reveal delay-3">
+          <span class="product-card__tag product-card__tag--refurb">Reacondicionado</span>
+          <div class="product-card__visual">
+            <div class="product-card__glow"></div>
+            <svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+              <rect x="5" y="5" width="90" height="190" rx="18" fill="#404042" stroke="#5a5a5c" stroke-width="0.5"/>
+              <rect x="9" y="9" width="82" height="182" rx="14" fill="#0a0a0a"/>
+              <rect x="42" y="13" width="16" height="5" rx="2.5" fill="#000"/>
+            </svg>
+          </div>
+          <h3 class="product-card__name">iPhone 15 Pro</h3>
+          <p class="product-card__caption">Titanio Natural · 256 GB · Grado A</p>
+          <div class="product-card__meta">
+            <span class="product-card__chip">A17 Pro</span>
+            <span class="product-card__chip">Batería 92%</span>
+            <span class="product-card__chip">12 m garantía</span>
+          </div>
+          <div class="product-card__price-row">
+            <div>
+              <div class="product-card__price-old">$1.299.000</div>
+              <div class="product-card__price product-card__price--accent">$899.000</div>
+              <div class="product-card__cuotas">12x $74.917 sin interés</div>
+            </div>
+            <button class="product-card__add" aria-label="Agregar al carrito" data-add>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       REACONDICIONADOS — editorial split
+       ============================================================ -->
+  <section id="reacondicionados">
+    <div class="refurb reveal">
+      <div class="refurb__bg"></div>
+      <div class="refurb__inner">
+        <div>
+          <p class="section__eyebrow" style="color: var(--red);">— Reacondicionados</p>
+          <h2 class="refurb__title">Premium <span class="accent">por menos.</span></h2>
+          <p class="refurb__sub">
+            Cada iPhone pasa por un proceso de 32 puntos de inspección, batería certificada y garantía completa. Performance de flagship, precio inteligente.
+          </p>
+          <div class="refurb__stats">
+            <div class="refurb__stat">
+              <strong><span class="accent">32</span>pt</strong>
+              <span>Inspección</span>
+            </div>
+            <div class="refurb__stat">
+              <strong>12<span class="accent">m</span></strong>
+              <span>Garantía</span>
+            </div>
+            <div class="refurb__stat">
+              <strong>-30<span class="accent">%</span></strong>
+              <span>Ahorro promedio</span>
+            </div>
+          </div>
+          <a href="#" class="btn btn--primary">Explorar reacondicionados →</a>
+        </div>
+        <div class="refurb__visual">
+          <svg class="refurb__phone" viewBox="0 0 280 560" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="10" width="260" height="540" rx="48" fill="#48484a"/>
+            <rect x="22" y="22" width="236" height="516" rx="38" fill="#0a0a14"/>
+            <rect x="118" y="34" width="44" height="14" rx="7" fill="#000"/>
+            <circle cx="140" cy="280" r="80" fill="none" stroke="rgba(225,29,42,0.4)" stroke-width="1"/>
+            <text x="140" y="285" text-anchor="middle" fill="#fff" font-family="Geist Mono, monospace" font-size="13" letter-spacing="2">CERTIFICADO</text>
+          </svg>
+          <div class="refurb__check refurb__check--1">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>
+          </div>
+          <div class="refurb__check refurb__check--2">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>
+          </div>
+          <div class="refurb__check refurb__check--3">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       NEW ARRIVALS — horizontal carousel
+       ============================================================ -->
+  <section id="nuevos">
+    <div class="container">
+      <div class="arrivals__head">
+        <div class="reveal">
+          <p class="section__eyebrow">Nuevos ingresos</p>
+          <h2 class="section__title">Recién llegados.</h2>
+        </div>
+        <div class="arrivals__nav reveal delay-1">
+          <button class="nav-btn" id="prevBtn" aria-label="Anterior">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="nav-btn" id="nextBtn" aria-label="Siguiente">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="arrivals__track" id="arrivalsTrack">
+        <article class="product-card arrivals__card">
+          <span class="product-card__tag product-card__tag--refurb">Reacondicionado</span>
+          <div class="product-card__visual">
+            <div class="product-card__glow"></div>
+            <svg viewBox="0 0 100 200"><rect x="5" y="5" width="90" height="190" rx="18" fill="#fbf1ec" stroke="#e8d8cc" stroke-width="0.5"/><rect x="9" y="9" width="82" height="182" rx="14" fill="#fff"/><rect x="42" y="13" width="16" height="5" rx="2.5" fill="#1d1d1f"/></svg>
+          </div>
+          <h3 class="product-card__name">iPhone 14</h3>
+          <p class="product-card__caption">Blanco Estelar · 128 GB · Grado A+</p>
+          <div class="product-card__price-row">
+            <div>
+              <div class="product-card__price">$649.000</div>
+              <div class="product-card__cuotas">12x $54.083 sin interés</div>
+            </div>
+            <button class="product-card__add" aria-label="Agregar" data-add>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card arrivals__card">
+          <span class="product-card__tag product-card__tag--refurb">Reacondicionado</span>
+          <div class="product-card__visual">
+            <div class="product-card__glow"></div>
+            <svg viewBox="0 0 100 200"><rect x="5" y="5" width="90" height="190" rx="18" fill="#7c4a8e" stroke="#5d3768" stroke-width="0.5"/><rect x="9" y="9" width="82" height="182" rx="14" fill="#0a0a14"/><rect x="42" y="13" width="16" height="5" rx="2.5" fill="#000"/></svg>
+          </div>
+          <h3 class="product-card__name">iPhone 14 Pro</h3>
+          <p class="product-card__caption">Púrpura · 256 GB · Grado A</p>
+          <div class="product-card__price-row">
+            <div>
+              <div class="product-card__price">$849.000</div>
+              <div class="product-card__cuotas">12x $70.750 sin interés</div>
+            </div>
+            <button class="product-card__add" aria-label="Agregar" data-add>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card arrivals__card">
+          <span class="product-card__tag product-card__tag--new">Nuevo</span>
+          <div class="product-card__visual">
+            <div class="product-card__glow"></div>
+            <svg viewBox="0 0 100 200"><rect x="5" y="5" width="90" height="190" rx="18" fill="#1d1d1f" stroke="#3a3a3c" stroke-width="0.5"/><rect x="9" y="9" width="82" height="182" rx="14" fill="#0a0a14"/><rect x="42" y="13" width="16" height="5" rx="2.5" fill="#000"/></svg>
+          </div>
+          <h3 class="product-card__name">iPhone 17</h3>
+          <p class="product-card__caption">Negro · 256 GB</p>
+          <div class="product-card__price-row">
+            <div>
+              <div class="product-card__price">$1.599.000</div>
+              <div class="product-card__cuotas">12x $133.250 sin interés</div>
+            </div>
+            <button class="product-card__add" aria-label="Agregar" data-add>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card arrivals__card">
+          <span class="product-card__tag product-card__tag--refurb">Reacondicionado</span>
+          <div class="product-card__visual">
+            <div class="product-card__glow"></div>
+            <svg viewBox="0 0 100 200"><rect x="5" y="5" width="90" height="190" rx="18" fill="#1a3a5c" stroke="#0f2841" stroke-width="0.5"/><rect x="9" y="9" width="82" height="182" rx="14" fill="#0a0a14"/><rect x="42" y="13" width="16" height="5" rx="2.5" fill="#000"/></svg>
+          </div>
+          <h3 class="product-card__name">iPhone 13</h3>
+          <p class="product-card__caption">Azul Medianoche · 128 GB · Grado B</p>
+          <div class="product-card__price-row">
+            <div>
+              <div class="product-card__price">$499.000</div>
+              <div class="product-card__cuotas">12x $41.583 sin interés</div>
+            </div>
+            <button class="product-card__add" aria-label="Agregar" data-add>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card arrivals__card">
+          <span class="product-card__tag product-card__tag--hot">Oferta</span>
+          <div class="product-card__visual">
+            <div class="product-card__glow"></div>
+            <svg viewBox="0 0 100 200"><rect x="5" y="5" width="90" height="190" rx="18" fill="#d4453d" stroke="#a83026" stroke-width="0.5"/><rect x="9" y="9" width="82" height="182" rx="14" fill="#fff"/><rect x="42" y="13" width="16" height="5" rx="2.5" fill="#1d1d1f"/></svg>
+          </div>
+          <h3 class="product-card__name">iPhone 15</h3>
+          <p class="product-card__caption">Rojo Producto · 128 GB</p>
+          <div class="product-card__price-row">
+            <div>
+              <div class="product-card__price-old">$1.099.000</div>
+              <div class="product-card__price product-card__price--accent">$949.000</div>
+              <div class="product-card__cuotas">12x $79.083 sin interés</div>
+            </div>
+            <button class="product-card__add" aria-label="Agregar" data-add>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FEATURES — why iCore
+       ============================================================ -->
+  <section class="features">
+    <div class="container">
+      <div class="section__head section__head--center reveal">
+        <p class="section__eyebrow">Por qué iCore</p>
+        <h2 class="section__title">Una experiencia<br />pensada en cada detalle.</h2>
+      </div>
+
+      <div class="features__grid">
+        <div class="feature reveal">
+          <div class="feature__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h3l3-9 6 18 3-9h3"/></svg>
+          </div>
+          <h3 class="feature__title">Envío en 24 hs</h3>
+          <p class="feature__desc">Despachamos el mismo día en CABA y GBA. Tracking en tiempo real.</p>
+        </div>
+
+        <div class="feature reveal delay-1">
+          <div class="feature__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4Z"/></svg>
+          </div>
+          <h3 class="feature__title">Garantía oficial</h3>
+          <p class="feature__desc">12 meses en todos los modelos, con servicio técnico autorizado.</p>
+        </div>
+
+        <div class="feature reveal delay-2">
+          <div class="feature__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20M6 14h4"/></svg>
+          </div>
+          <h3 class="feature__title">12 cuotas sin interés</h3>
+          <p class="feature__desc">Con todas las tarjetas. Hasta 18 cuotas con bancos seleccionados.</p>
+        </div>
+
+        <div class="feature reveal delay-3">
+          <div class="feature__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z"/></svg>
+          </div>
+          <h3 class="feature__title">Asesoramiento 1 a 1</h3>
+          <p class="feature__desc">Hablás con un experto antes de comprar. Sin bots.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FINANCIACIÓN
+       ============================================================ -->
+  <section id="financiacion">
+    <div class="container finance__inner">
+      <div class="reveal">
+        <p class="section__eyebrow">Financiación</p>
+        <div class="finance__big">
+          18<span class="accent">x</span>
+          <span class="small">cuotas sin interés con bancos seleccionados</span>
+        </div>
+      </div>
+      <div class="calculator reveal delay-1">
+        <p class="calculator__label">Calculadora de cuotas</p>
+        <div class="calculator__amount" id="calcAmount">$1.500.000</div>
+        <p class="calculator__amount-mono">arrastrá para cambiar el monto</p>
+        <input type="range" id="calcRange" min="500000" max="3000000" step="50000" value="1500000" />
+
+        <p class="calculator__label">Cuotas</p>
+        <div class="calc-cuotas-row" id="calcCuotas">
+          <button data-c="3">3</button>
+          <button data-c="6">6</button>
+          <button data-c="12" class="is-active">12</button>
+          <button data-c="18">18</button>
+        </div>
+
+        <div class="calc-result">
+          <div>
+            <div class="calc-result__label">Pagás por mes</div>
+            <div class="calc-result__value" id="calcMonthly">$125.000</div>
+          </div>
+          <a href="#" class="btn btn--dark">Comprar →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TRADE-IN
+       ============================================================ -->
+  <section class="tradein" id="tradein">
+    <div class="container">
+      <p class="section__eyebrow reveal">Plan canje</p>
+      <h2 class="tradein__title reveal delay-1">
+        Entregá tu iPhone viejo.<br /><span class="accent">Pagá menos.</span>
+      </h2>
+      <p class="tradein__sub reveal delay-2">
+        Cotizá tu equipo en 30 segundos y restamos su valor del iPhone que quieras llevar. Simple, transparente, instantáneo.
+      </p>
+      <div class="reveal delay-3">
+        <a href="#" class="btn btn--primary">Cotizar mi iPhone →</a>
+      </div>
+
+      <div class="tradein__steps">
+        <div class="step reveal">
+          <p class="step__num">01</p>
+          <h4 class="step__title">Cotizá online</h4>
+          <p class="step__desc">Respondé 4 preguntas y obtené el valor estimado al instante.</p>
+        </div>
+        <div class="step reveal delay-1">
+          <p class="step__num">02</p>
+          <h4 class="step__title">Te pasamos a buscar</h4>
+          <p class="step__desc">Coordinamos retiro a domicilio o lo traés a nuestro local.</p>
+        </div>
+        <div class="step reveal delay-2">
+          <p class="step__num">03</p>
+          <h4 class="step__title">Inspeccionamos</h4>
+          <p class="step__desc">Confirmamos el estado y ajustamos la cotización si hace falta.</p>
+        </div>
+        <div class="step reveal delay-3">
+          <p class="step__num">04</p>
+          <h4 class="step__title">Llevate tu nuevo iPhone</h4>
+          <p class="step__desc">Restamos el valor del trade-in y financiamos el resto.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer" id="contacto">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <div class="logo">iCore<span class="logo__dot"></span></div>
+          <p class="footer__tag">La forma más inteligente de comprar tu iPhone en Argentina. Nuevos, reacondicionados y con la mejor financiación.</p>
+          <div style="display:flex; gap:8px;">
+            <a href="#" class="icon-btn" style="color:rgba(255,255,255,0.7); border:1px solid rgba(255,255,255,0.15);" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="icon-btn" style="color:rgba(255,255,255,0.7); border:1px solid rgba(255,255,255,0.15);" aria-label="WhatsApp">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>
+            </a>
+            <a href="#" class="icon-btn" style="color:rgba(255,255,255,0.7); border:1px solid rgba(255,255,255,0.15);" aria-label="TikTok">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer__col">
+          <h4>iPhones</h4>
+          <ul>
+            <li><a href="#">Línea actual</a></li>
+            <li><a href="#">Pro Max</a></li>
+            <li><a href="#">Reacondicionados</a></li>
+            <li><a href="#">Comparador</a></li>
+            <li><a href="#">Ofertas</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Soporte</h4>
+          <ul>
+            <li><a href="#">Centro de ayuda</a></li>
+            <li><a href="#">Garantía</a></li>
+            <li><a href="#">Envíos</a></li>
+            <li><a href="#">Cambios y devoluciones</a></li>
+            <li><a href="#">Servicio técnico</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="#">Nosotros</a></li>
+            <li><a href="#">Trade-in</a></li>
+            <li><a href="#">Mayoristas</a></li>
+            <li><a href="#">Trabajá con nosotros</a></li>
+            <li><a href="#">Prensa</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Términos</a></li>
+            <li><a href="#">Privacidad</a></li>
+            <li><a href="#">Defensa al consumidor</a></li>
+            <li><a href="#">Botón de arrepentimiento</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 iCore. Todos los derechos reservados.</span>
+        <div class="footer__pay">
+          <span>Visa</span>
+          <span>Master</span>
+          <span>Amex</span>
+          <span>MercadoPago</span>
+          <span>Naranja</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       FLOATING WHATSAPP
+       ============================================================ -->
+  <a href="#" class="fab" aria-label="Chat de WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.7-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.5c-.2 0-.5.1-.7.4-.2.3-.9.9-.9 2.2 0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.7 4.3 3.8 1.5.6 2.1.7 2.8.6.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.3-1.4c1.4.7 2.9 1.1 4.7 1.1 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+  </a>
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+  <script>
+    // ----- Scroll progress bar
+    const progress = document.getElementById('scrollProgress');
+    const onScroll = () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = scrolled + '%';
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // ----- Sticky nav blur on scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('is-scrolled', window.scrollY > 8);
+    }, { passive: true });
+
+    // ----- Mobile drawer
+    const menuBtn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('drawer');
+    menuBtn?.addEventListener('click', () => drawer.classList.toggle('is-open'));
+    drawer?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('is-open')));
+
+    // ----- Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // ----- Hero parallax
+    const heroPhone = document.getElementById('heroPhone');
+    if (heroPhone && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (y < 800) {
+          heroPhone.style.transform = `translateY(${y * 0.15}px)`;
+        }
+      }, { passive: true });
+    }
+
+    // ----- Cart counter
+    let cartCount = 0;
+    const cartBadge = document.getElementById('cartBadge');
+    document.querySelectorAll('[data-add]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        cartCount++;
+        cartBadge.textContent = cartCount;
+        cartBadge.classList.add('is-active', 'bump');
+        setTimeout(() => cartBadge.classList.remove('bump'), 400);
+      });
+    });
+
+    // ----- Carousel scroll
+    const track = document.getElementById('arrivalsTrack');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const scrollAmount = () => Math.min(track.clientWidth * 0.85, 400);
+
+    const updateNavBtns = () => {
+      if (!track) return;
+      prevBtn.disabled = track.scrollLeft <= 4;
+      nextBtn.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+    };
+    prevBtn?.addEventListener('click', () => track.scrollBy({ left: -scrollAmount(), behavior: 'smooth' }));
+    nextBtn?.addEventListener('click', () => track.scrollBy({ left: scrollAmount(), behavior: 'smooth' }));
+    track?.addEventListener('scroll', updateNavBtns, { passive: true });
+    window.addEventListener('resize', updateNavBtns);
+    updateNavBtns();
+
+    // ----- Cuotas calculator
+    const calcRange = document.getElementById('calcRange');
+    const calcAmount = document.getElementById('calcAmount');
+    const calcMonthly = document.getElementById('calcMonthly');
+    const calcCuotas = document.getElementById('calcCuotas');
+    let cuotas = 12;
+
+    const formatARS = (n) => '$' + Math.round(n).toLocaleString('es-AR');
+
+    const updateCalc = () => {
+      const amount = parseInt(calcRange.value, 10);
+      calcAmount.textContent = formatARS(amount);
+      calcMonthly.textContent = formatARS(amount / cuotas);
+    };
+    calcRange?.addEventListener('input', updateCalc);
+    calcCuotas?.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        calcCuotas.querySelectorAll('button').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        cuotas = parseInt(btn.dataset.c, 10);
+        updateCalc();
+      });
+    });
+    updateCalc();
+
+    // ----- Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (id.length > 1) {
+          const el = document.querySelector(id);
+          if (el) {
+            e.preventDefault();
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
